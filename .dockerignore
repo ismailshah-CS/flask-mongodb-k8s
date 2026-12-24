@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.git/
+.gitignore
+k8s/
+screenshots/
+README.md
+.DS_Store
