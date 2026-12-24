@@ -6,7 +6,7 @@ from pymongo import MongoClient
 
 app = Flask(__name__)
 
-# Read MongoDB URI from environment; defaults to local unauthenticated instance
+# Use MONGODB_URI from environment; falls back to local MongoDB for dev testing
 client = MongoClient(os.environ.get("MONGODB_URI", "mongodb://localhost:27017/"))
 db = client.flask_db
 collection = db.data
@@ -14,13 +14,11 @@ collection = db.data
 
 @app.route("/", methods=["GET"])
 def index():
-    """Return a welcome greeting with the current server timestamp."""
     return f"Welcome to the Flask app! The current time is: {datetime.now()}"
 
 
 @app.route("/data", methods=["GET", "POST"])
 def data():
-    """Insert a JSON document into MongoDB (POST) or list stored documents (GET)."""
     if request.method == "POST":
         payload = request.get_json(silent=True)
         if not isinstance(payload, dict):
